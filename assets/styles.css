@@ -82,7 +82,9 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .hero{position:relative;height:100svh;min-height:600px;color:#fff;display:grid;place-items:center;text-align:center}
 .hero .ph{position:absolute;inset:0}
 .hero .ph::after{display:none}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,42,.45) 0%,rgba(10,30,42,.15) 40%,rgba(10,30,42,.55) 100%)}
+.hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(8,26,38,.42),transparent 75%),linear-gradient(180deg,rgba(8,26,38,.5) 0%,rgba(8,26,38,.28) 42%,rgba(8,26,38,.6) 100%)}
+.tagline{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .ph img{object-position:50% 55%}
 .hero-content{position:relative;z-index:2;padding:0 24px}
 .hero-logo{width:min(620px,82vw);margin:0 auto;filter:drop-shadow(0 2px 18px rgba(0,0,0,.25));animation:rise 1.4s var(--ease) both}
 .tagline{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.01em;margin:22px 0 0;opacity:.95;animation:rise 1.4s .25s var(--ease) both}
@@ -101,7 +103,7 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .beach-grid b{font-weight:500}
 
 /* Barra de reserva bajo el hero */
-.book-dock{position:relative;z-index:5;margin-top:-58px}
+.book-dock{position:relative;z-index:5;margin-top:-58px;background:linear-gradient(transparent 58px,var(--sand) 58px)}
 .book{display:grid;grid-template-columns:1.1fr 1.3fr 1fr auto;gap:0;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(14,40,55,.16);padding:10px}
 .field{display:flex;flex-direction:column;justify-content:center;padding:10px 22px;border-right:1px solid var(--line);min-width:0}
 .field:nth-child(3){border-right:0}
@@ -111,7 +113,7 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .stepper button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1}
 .stepper output{font-weight:500;min-width:20px;text-align:center}
 .book .btn{height:64px;border-radius:16px;padding:0 30px}
-.book-meta{text-align:center;font-size:14px;color:var(--muted);margin:16px 0 0}
+.book-meta{text-align:center;font-size:14px;color:var(--muted);margin:0;padding:16px 0 0}
 
 /* Bandas */
 .band{padding:clamp(80px,11vw,140px) 0}
@@ -229,7 +231,7 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .unit,.act{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
 .unit{box-shadow:0 6px 18px rgba(14,40,55,.06)}
 .unit:hover{transform:translateY(-12px) scale(1.04);box-shadow:0 34px 70px rgba(14,40,55,.24);z-index:2}
-.act{z-index:1;border:6px solid #fff;box-shadow:0 10px 26px rgba(14,40,55,.14)}
+.act{z-index:1;box-shadow:0 10px 26px rgba(14,40,55,.14)}
 .act::after{content:"";position:absolute;right:18px;top:18px;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23174A63' stroke-width='1.8'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center/18px;opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s var(--ease)}
 .act h3{transition:transform .5s var(--ease)}
 .act:hover{transform:translateY(-16px) scale(1.07);box-shadow:0 38px 70px rgba(14,40,55,.3);z-index:3}
