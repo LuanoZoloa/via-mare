@@ -5,7 +5,7 @@ Sitio estático (HTML, CSS y JS sin dependencias), listo para GitHub + Vercel.
 ## Fotos
 Las fotos van en `assets/img/` con estos nombres (si falta alguna, se ve un degradé con el texto "Foto: ..."):
 
-hero.jpg · playa.jpg · pileta.jpg · resto.jpg · resto-2.jpg · chicos.jpg · carpa.jpg · sombrilla.jpg · surf.jpg · yoga.jpg · aquagym.jpg · voley.jpg · paddle.jpg · atardecer.jpg
+playa.jpg · pileta.jpg · resto.jpg · resto-2.jpg · chicos.jpg · carpa.jpg · sombrilla.jpg · surf.jpg · yoga.jpg · aquagym.jpg · voley.jpg · paddle.jpg · arena.jpg
 
 Recomendado: JPG o WebP de 1600 px de ancho como máximo (hero hasta 2000 px).
 
