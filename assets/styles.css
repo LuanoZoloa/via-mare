@@ -85,9 +85,11 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(8,26,38,.42),transparent 75%),linear-gradient(180deg,rgba(8,26,38,.5) 0%,rgba(8,26,38,.28) 42%,rgba(8,26,38,.6) 100%)}
 .tagline{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .hero .ph img{object-position:50% 55%}
-.hero-content{position:relative;z-index:2;padding:0 24px}
-.hero-logo{width:min(620px,82vw);margin:0 auto;filter:drop-shadow(0 2px 18px rgba(0,0,0,.25));animation:rise 1.4s var(--ease) both}
-.tagline{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.01em;margin:22px 0 0;opacity:.95;animation:rise 1.4s .25s var(--ease) both}
+.hero-content{position:absolute;inset:0;z-index:2;padding:0 24px;pointer-events:none}
+.hero h1{position:absolute;left:0;right:0;bottom:calc(100% - var(--hz,48%) + 20px);margin:0}
+.hero .tagline{position:absolute;left:0;right:0;top:calc(var(--hz,48%) + 18px);margin:0;padding:0 24px}
+.hero-logo{width:min(430px,66vw);height:auto;margin:0 auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.3));animation:rise 1.4s var(--ease) both}
+.tagline{font-family:var(--display);font-weight:500;font-size:clamp(15px,1.4vw,18px);letter-spacing:.01em;margin:0;opacity:.95;animation:rise 1.4s .25s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* Estado de la playa */
@@ -266,7 +268,6 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
   .beach{left:24px;right:24px;bottom:86px;min-width:0;padding:12px 16px}
   .beach-main{margin:4px 0 8px}
   .beach-main b{font-size:26px}
-  .hero-content{margin-top:-90px}
   .site-header .bar{height:68px}
   .brand img{height:32px}
   .book{grid-template-columns:1fr 1fr;padding:8px}

@@ -61,6 +61,22 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+
+  // Hero: logo por encima de la línea del horizonte y frase por debajo
+  var heroImg = document.querySelector(".hero .ph img");
+  var HORIZON = 0.477, POS_Y = 0.55; // altura del horizonte en la foto y object-position vertical
+  function placeHorizon() {
+    if (!hero || !heroImg || !heroImg.naturalWidth) return;
+    var w = hero.clientWidth, h = hero.clientHeight;
+    var s = Math.max(w / heroImg.naturalWidth, h / heroImg.naturalHeight);
+    var dh = heroImg.naturalHeight * s;
+    hero.style.setProperty("--hz", ((h - dh) * POS_Y + HORIZON * dh) + "px");
+  }
+  if (heroImg) {
+    if (heroImg.complete) placeHorizon(); else heroImg.addEventListener("load", placeHorizon);
+    window.addEventListener("resize", placeHorizon);
+  }
+
   // Menú móvil
   var drawer = document.querySelector(".drawer");
   document.querySelectorAll("[data-menu]").forEach(function (b) {
