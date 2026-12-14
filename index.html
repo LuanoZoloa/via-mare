@@ -9,14 +9,14 @@
 <meta property="og:description" content="Carpas y sombrillas, pileta, restó y actividades frente al mar en Necochea.">
 <meta name="theme-color" content="#174A63">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Via Mare, inicio"><img class="w" src="assets/img/logo-blanco.png" alt="Via Mare" width="640" height="134"><img class="c" src="assets/img/logo-color.png" alt="Via Mare" width="640" height="134"></a>
-    <nav class="nav" aria-label="Principal"><a href="#playa">La playa</a><a href="#unidades">Carpas y sombrillas</a><a href="#actividades">Actividades</a><a href="#resto">Restó</a><a href="#ubicacion">Ubicación</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="el-balneario.html" data-page>El balneario</a><a href="carpas-y-sombrillas.html" data-page>Carpas y sombrillas</a><a href="actividades.html" data-page>Actividades</a><a href="resto.html" data-page>Restó</a><a href="galeria.html" data-page>Galería</a><a href="contacto.html" data-page>Contacto</a></nav>
     <div class="head-actions">
       <a class="btn" href="#reservar">Reservar</a>
       <button class="menu-btn" data-menu aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -25,7 +25,7 @@
 </header>
 <div class="drawer" aria-label="Menú">
   <div class="drawer-top"><img src="assets/img/logo-color.png" alt="Via Mare"><button data-menu aria-label="Cerrar menú">✕</button></div>
-  <nav><a href="#playa">La playa</a><a href="#unidades">Carpas y sombrillas</a><a href="#actividades">Actividades</a><a href="#resto">Restó</a><a href="#ubicacion">Ubicación</a><a href="#faq">Preguntas frecuentes</a></nav>
+  <nav><a href="#top">Inicio</a><a href="el-balneario.html" data-page>El balneario</a><a href="carpas-y-sombrillas.html" data-page>Carpas y sombrillas</a><a href="actividades.html" data-page>Actividades</a><a href="resto.html" data-page>Restó</a><a href="galeria.html" data-page>Galería</a><a href="contacto.html" data-page>Contacto</a></nav>
   <div class="foot"><a class="btn btn--primary" href="#reservar">Reservar carpa</a><span>Av. 2 entre 89 y 91 · Necochea</span></div>
 </div>
 
@@ -37,12 +37,21 @@
     <h1><span class="sr">Via Mare</span><img class="hero-logo" src="assets/img/logo-blanco.png" alt="" width="640" height="134"></h1>
     <p class="tagline">Un verano entero frente al mar</p>
   </div>
+  <aside class="beach" data-beach hidden aria-label="Estado de la playa">
+    <div class="beach-head"><i></i>Estado de la playa · ahora</div>
+    <div class="beach-main"><b data-b="temp">—</b><span data-b="sky">—</span></div>
+    <div class="beach-grid">
+      <div><small>Viento</small><b data-b="wind">—</b></div>
+      <div><small>Agua</small><b data-b="sea">—</b></div>
+      <div><small>Olas</small><b data-b="waves">—</b></div>
+    </div>
+  </aside>
 </section>
 
 <div class="book-dock" id="reservar"><div class="wrap">
   <form class="book" novalidate aria-label="Consultar disponibilidad">
     <div class="field"><label for="b-unit">Unidad</label><select id="b-unit"><option>Carpa</option><option>Sombrilla</option></select></div>
-    <div class="field"><label for="b-period">Período</label><select id="b-period"><option>Toda la temporada</option><option>Enero</option><option>Febrero</option><option>Una quincena</option><option>Unos días</option></select></div>
+    <div class="field"><label for="b-period">Período</label><select id="b-period"><option value="toda la temporada">Temporada</option><option>Enero</option><option>Febrero</option><option>Una quincena</option><option>Unos días</option></select></div>
     <div class="field"><span class="flabel">Personas</span><div class="stepper"><button type="button" data-d="-1" aria-label="Menos personas">−</button><output>4</output><button type="button" data-d="1" aria-label="Más personas">+</button></div></div>
     <button class="btn btn--primary" type="submit">Consultar disponibilidad</button>
   </form>
@@ -50,40 +59,34 @@
 </div></div>
 
 <section class="band center"><div class="wrap reveal">
-  <p class="statement">El mar enfrente, la pileta al lado y <em>todo el verano</em> por delante</p>
-  <div class="facts">
-    <div class="fact"><b>Frente al mar</b><span>Av. 2 entre 89 y 91</span></div>
-    <div class="fact"><b>Pileta y solárium</b><span>Para los días de viento</span></div>
-    <div class="fact"><b>Restó</b><span>Con servicio a la carpa</span></div>
-    <div class="fact"><b>Guardavidas</b><span>Y emergencias médicas</span></div>
-  </div>
+  <p class="statement">Disfrutá la playa con todas las comodidades</p>
 </div></section>
 
 <section class="band band--sand" id="playa"><div class="wrap">
-  <div class="center reveal"><h2>Conocé <em>Via Mare</em></h2></div>
+  <div class="center reveal"><h2>Conocé Via Mare</h2></div>
   <div class="tabs" role="tablist" aria-label="Explorar el balneario">
     <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">La playa</button>
     <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Pileta y solárium</button>
     <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Restó</button>
     <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Para los chicos</button>
   </div>
-  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="ph" data-label="carpas frente al mar"><img src="assets/img/playa.jpg" alt="Carpas de Via Mare frente al mar" loading="lazy"></div><div><h3>La arena, a un paso de la carpa</h3><p class="muted">Carpas y sombrillas frente al mar, con guardavidas, duchas con agua caliente y vestuarios. Todo lo necesario para quedarse desde la mañana hasta el atardecer.</p><div class="actions"><a class="btn btn--primary" href="#unidades">Ver carpas y sombrillas</a></div></div></div>
-  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ph" data-label="pileta"><img src="assets/img/pileta.jpg" alt="Pileta de Via Mare" loading="lazy"></div><div><h3>Pileta y solárium</h3><p class="muted">Para los días de viento o para alternar con el mar. Un solárium para tomar sol y clases de aquagym durante la temporada.</p><div class="actions"><a class="btn btn--primary" data-wa="Hola, quería consultar por la pileta de Via Mare.">Consultar</a></div></div></div>
-  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="ph ph--sand" data-label="restó"><img src="assets/img/resto.jpg" alt="Restó de Via Mare" loading="lazy"></div><div><h3>Del restó a tu carpa</h3><p class="muted">Almuerzo, algo fresco o la merienda, con servicio de mozos hasta la carpa o la sombrilla. Y un kiosco para lo que haga falta.</p><div class="actions"><a class="btn btn--primary" href="#resto">Ver el restó</a></div></div></div>
-  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="ph" data-label="espacio para chicos"><img src="assets/img/chicos.jpg" alt="Juegos para chicos en Via Mare" loading="lazy"></div><div><h3>Pensado para las familias</h3><ul class="muted"><li>Guardería con personal a cargo</li><li>Juegos para chicos</li><li>Guardavidas y seguridad privada</li><li>Emergencias médicas en el balneario</li></ul><div class="actions"><a class="btn btn--primary" data-wa="Hola, quería consultar por la guardería de Via Mare.">Consultar por la guardería</a></div></div></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="ph" data-label="carpas frente al mar"><img src="assets/img/playa.jpg" alt="Carpas de Via Mare frente al mar" loading="lazy"></div><div><h3>La playa</h3><p class="muted">Carpas y sombrillas frente al mar, con guardavidas, duchas con agua caliente y vestuarios.</p><div class="actions"><a class="btn btn--primary" href="carpas-y-sombrillas.html" data-page>Ver carpas y sombrillas</a></div></div></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ph" data-label="pileta"><img src="assets/img/pileta.jpg" alt="Pileta de Via Mare" loading="lazy"></div><div><h3>Pileta y solárium</h3><p class="muted">Pileta para nadar y refrescarse, solárium para tomar sol y clases de aquagym durante la temporada.</p><div class="actions"><a class="btn btn--primary" href="el-balneario.html" data-page>Conocer el balneario</a></div></div></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="ph ph--sand" data-label="restó"><img src="assets/img/resto.jpg" alt="Restó de Via Mare" loading="lazy"></div><div><h3>Restó</h3><p class="muted">Almuerzos, platos frescos y meriendas, con servicio de mozos. Y un kiosco para lo que haga falta.</p><div class="actions"><a class="btn btn--primary" href="resto.html" data-page>Ver la carta</a></div></div></div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="ph" data-label="espacio para chicos"><img src="assets/img/chicos.jpg" alt="Juegos para chicos en Via Mare" loading="lazy"></div><div><h3>Para los chicos</h3><ul class="muted"><li>Guardería con personal a cargo</li><li>Juegos para chicos</li><li>Guardavidas y seguridad privada</li><li>Emergencias médicas en el balneario</li></ul><div class="actions"><a class="btn btn--primary" data-wa="Hola, quería consultar por la guardería de Via Mare.">Consultar por la guardería</a></div></div></div>
 </div></section>
 
 <section class="band" id="unidades"><div class="wrap">
-  <div class="head center reveal"><h2>Carpas y <em>sombrillas</em></h2><p class="muted">Por temporada, por mes o por quincena. Elegí la tuya y te pasamos disponibilidad y tarifa</p></div>
+  <div class="head center reveal"><h2>Carpas y sombrillas</h2><p class="muted">Por temporada, por mes o por quincena. Elegí la tuya y te pasamos disponibilidad y tarifa</p></div>
   <div class="units reveal">
-    <article class="unit"><div class="ph" data-label="carpa"><img src="assets/img/carpa.jpg" alt="Carpa en Via Mare" loading="lazy"></div><div class="unit-body"><h3>Carpa</h3><p class="muted" style="margin:0">Sombra propia, lugar para toda la familia y el restó a un llamado de distancia.</p><ul><li>Servicio a la carpa</li><li>Pileta y solárium</li><li>Duchas y vestuarios</li></ul><a class="btn btn--primary" data-wa="Hola, quería consultar disponibilidad y tarifa de una carpa en Via Mare.">Consultar carpa</a></div></article>
-    <article class="unit"><div class="ph ph--sand" data-label="sombrilla"><img src="assets/img/sombrilla.jpg" alt="Sombrilla en Via Mare" loading="lazy"></div><div class="unit-body"><h3>Sombrilla</h3><p class="muted" style="margin:0">Más cerca del mar y más liviana, con todos los servicios del balneario.</p><ul><li>Servicio a la sombrilla</li><li>Pileta y solárium</li><li>Duchas y vestuarios</li></ul><a class="btn btn--primary" data-wa="Hola, quería consultar disponibilidad y tarifa de una sombrilla en Via Mare.">Consultar sombrilla</a></div></article>
+    <article class="unit"><div class="ph" data-label="carpa"><img src="assets/img/carpa.jpg" alt="Carpa en Via Mare" loading="lazy"></div><div class="unit-body"><h3>Carpa</h3><p class="muted" style="margin:0">Sombra propia y espacio para toda la familia.</p><a class="btn btn--primary" data-wa="Hola, quería consultar disponibilidad y tarifa de una carpa en Via Mare.">Consultar carpa</a></div></article>
+    <article class="unit"><div class="ph ph--sand" data-label="sombrilla"><img src="assets/img/sombrilla.jpg" alt="Sombrilla en Via Mare" loading="lazy"></div><div class="unit-body"><h3>Sombrilla</h3><p class="muted" style="margin:0">Una opción más liviana, con todos los servicios del balneario.</p><a class="btn btn--primary" data-wa="Hola, quería consultar disponibilidad y tarifa de una sombrilla en Via Mare.">Consultar sombrilla</a></div></article>
   </div>
-  <p class="demo-note">Espacio de demo: en la versión final se cargan las tarifas de la temporada 2027 y lo que incluye cada unidad.</p>
+  <p class="center" style="margin-top:32px"><a class="link" href="carpas-y-sombrillas.html" data-page>Ver tarifas y lo que incluye cada unidad</a></p>
 </div></section>
 
 <section class="band band--sky" id="actividades"><div class="wrap">
-  <div class="head center reveal"><h2>Mucho más que <em>playa</em></h2><p class="muted">Clases y canchas para moverse durante todo el verano</p></div>
+  <div class="head center reveal"><h2>Actividades</h2><p class="muted">Clases y canchas para moverse durante todo el verano</p></div>
   <div class="acts reveal">
     <div class="act"><div class="ph ph--deep" data-label="surf"><img src="assets/img/surf.jpg" alt="Escuela de surf" loading="lazy"></div><h3>Surf</h3></div>
     <div class="act"><div class="ph ph--sand" data-label="yoga"><img src="assets/img/yoga.jpg" alt="Yoga en la playa" loading="lazy"></div><h3>Yoga</h3></div>
@@ -91,14 +94,9 @@
     <div class="act"><div class="ph ph--sand" data-label="vóley"><img src="assets/img/voley.jpg" alt="Cancha de vóley" loading="lazy"></div><h3>Vóley</h3></div>
     <div class="act"><div class="ph ph--deep" data-label="paddle"><img src="assets/img/paddle.jpg" alt="Cancha de paddle" loading="lazy"></div><h3>Paddle</h3></div>
   </div>
+  <p class="center" style="margin-top:36px"><a class="link" href="actividades.html" data-page>Ver horarios y actividades</a></p>
 </div></section>
 
-<section class="band" id="resto"><div class="wrap">
-  <div class="split reveal">
-    <div class="ph ph--sand" data-label="restó"><img src="assets/img/resto-2.jpg" alt="Mesa del restó de Via Mare" loading="lazy"></div>
-    <div><h2>El restó, <em>sin dejar la playa</em></h2><p class="muted">Desde el almuerzo hasta la última hora de sol, con servicio de mozos a la carpa y a la sombrilla. Abierto también a quienes pasan a comer.</p><div class="actions" style="margin-top:28px"><a class="link" data-wa="Hola, quería consultar por el restó de Via Mare.">Consultar por el restó</a></div></div>
-  </div>
-</div></section>
 
 <section class="band band--sand"><div class="wrap">
   <div class="head center reveal"><h2>Todo en un mismo lugar</h2></div>
@@ -115,9 +113,9 @@
 </div></section>
 
 <section class="band" id="ubicacion"><div class="wrap location">
-  <div class="reveal"><h2 style="margin-bottom:18px">Sobre la <em>Avenida 2</em></h2><p class="muted">Av. 2 entre 89 y 91, frente al mar de Necochea. Con estacionamiento propio para llegar y olvidarse del auto.</p>
+  <div class="reveal"><h2 style="margin-bottom:18px">Ubicación</h2><p class="muted">Av. 2 entre 89 y 91, Necochea.</p>
     <ul class="dist"><li><span>Temporada</span><b>Hasta el 15 de marzo</b></li><li><span>Administración</span><b>9 a 18 h</b></li></ul>
-    <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Balneario%20Via%20Mare%2C%20Av.%202%2C%20Necochea" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <a class="btn btn--ghost" href="contacto.html" data-page>Contacto y cómo llegar</a></div>
   <div class="map reveal"><iframe title="Mapa de ubicación de Via Mare" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Balneario%20Via%20Mare%2C%20Av.%202%2C%20Necochea&amp;z=15&amp;output=embed"></iframe></div>
 </div></section>
 
@@ -131,6 +129,7 @@
     <details><summary>¿Hay estacionamiento?</summary><p>Sí, el balneario tiene estacionamiento propio.</p></details>
     <details><summary>¿Qué actividades hay?</summary><p>Escuela de surf, yoga, aquagym en la pileta y canchas de vóley y paddle.</p></details>
   </div>
+  <p class="center" style="margin-top:32px"><a class="link" href="contacto.html" data-page>Ver todas las preguntas</a></p>
 </div></section>
 
 <section class="band cta"><div class="ph ph--deep" data-label="atardecer en la playa"><img src="assets/img/atardecer.jpg" alt="" loading="lazy"></div><div class="wrap reveal">
@@ -144,8 +143,8 @@
   <div class="foot-grid">
     <div><img src="assets/img/logo-blanco.png" alt="Via Mare" width="640" height="134"><address>Av. 2 entre 89 y 91<br>Necochea, Buenos Aires</address>
       <div class="socials"><a href="https://www.instagram.com/balnearioviamare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/balnearioviamare" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.6 2 10.6 3.4 10.6 5.8V8H8.5v3.2h2.1V22H14V11.2h2.7l.4-3.2Z"/></svg></a></div></div>
-    <div><h4>El balneario</h4><ul><li><a href="#playa">La playa</a></li><li><a href="#unidades">Carpas y sombrillas</a></li><li><a href="#actividades">Actividades</a></li><li><a href="#resto">Restó</a></li></ul></div>
-    <div><h4>Contacto</h4><ul><li><a data-wa>WhatsApp</a></li><li><a href="tel:+542262222950">2262 22-2950</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+    <div><h4>El balneario</h4><ul><li><a href="el-balneario.html" data-page>El balneario</a></li><li><a href="carpas-y-sombrillas.html" data-page>Carpas y sombrillas</a></li><li><a href="actividades.html" data-page>Actividades</a></li><li><a href="resto.html" data-page>Restó</a></li><li><a href="galeria.html" data-page>Galería</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a data-wa>WhatsApp</a></li><li><a href="tel:+542262222950">2262 22-2950</a></li><li><a href="contacto.html" data-page>Contacto</a></li></ul></div>
   </div>
   <div class="foot-bottom"><span>© <span data-year>2026</span> Via Mare · Balneario en Necochea</span></div>
 </div></footer>
@@ -153,6 +152,7 @@
 <a class="wa-float" data-wa aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6Z"/></svg></a>
 <div class="mobile-bar"><a class="btn btn--primary" href="#reservar">Reservar carpa</a><a class="wa" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6Z"/></svg></a></div>
 
+<div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/main.js"></script>
 </body>
 </html>

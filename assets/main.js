@@ -22,6 +22,33 @@
     img.addEventListener("error", fail);
   });
 
+
+  // Estado de la playa en vivo (Open-Meteo, sin clave). Si falla, el bloque queda oculto
+  var beach = document.querySelector("[data-beach]");
+  if (beach && window.fetch) {
+    var LAT = -38.58, LON = -58.72; // Costa de Necochea
+    var SKY = { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna", 53: "Llovizna", 55: "Llovizna", 61: "Lluvia", 63: "Lluvia", 65: "Lluvia fuerte", 80: "Chaparrones", 81: "Chaparrones", 82: "Chaparrones fuertes", 95: "Tormenta", 96: "Tormenta", 99: "Tormenta" };
+    var DIRS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+    function set(k, v) { var el = beach.querySelector('[data-b="' + k + '"]'); if (el) el.textContent = v; }
+    var w = fetch("https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+      "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&timezone=America%2FArgentina%2FBuenos_Aires")
+      .then(function (r) { return r.json(); });
+    var m = fetch("https://marine-api.open-meteo.com/v1/marine?latitude=" + LAT + "&longitude=" + LON +
+      "&current=wave_height,sea_surface_temperature&timezone=America%2FArgentina%2FBuenos_Aires")
+      .then(function (r) { return r.json(); }).catch(function () { return null; });
+    Promise.all([w, m]).then(function (res) {
+      var c = res[0] && res[0].current;
+      if (!c) return;
+      set("temp", Math.round(c.temperature_2m) + "°");
+      set("sky", SKY[c.weather_code] || "—");
+      set("wind", Math.round(c.wind_speed_10m) + " km/h " + DIRS[Math.round(c.wind_direction_10m / 45) % 8]);
+      var mc = res[1] && res[1].current;
+      if (mc && mc.sea_surface_temperature != null) set("sea", Math.round(mc.sea_surface_temperature) + "°");
+      if (mc && mc.wave_height != null) set("waves", mc.wave_height.toFixed(1).replace(".", ",") + " m");
+      beach.hidden = false;
+    }).catch(function () {});
+  }
+
   // Header sólido al hacer scroll y barra móvil
   var header = document.querySelector(".site-header");
   var bar = document.querySelector(".mobile-bar");
@@ -44,6 +71,20 @@
   });
   drawer.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { drawer.classList.remove("open"); document.body.style.overflow = ""; });
+  });
+
+
+  // Secciones internas: se muestran en el sitio completo
+  var toast = document.querySelector(".toast"), tt;
+  document.querySelectorAll("[data-page]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (drawer.classList.contains("open")) { drawer.classList.remove("open"); document.body.style.overflow = ""; }
+      toast.textContent = "Sección disponible en el sitio completo";
+      toast.classList.add("show");
+      clearTimeout(tt);
+      tt = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    });
   });
 
   // Pestañas
