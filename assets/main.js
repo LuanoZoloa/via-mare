@@ -123,6 +123,33 @@
     });
   });
 
+
+  // Actividades en el celular: flechas que aparecen y se van al deslizar
+  var actsWrap = document.querySelector(".acts-wrap");
+  if (actsWrap) {
+    var acts = actsWrap.querySelector(".acts");
+    actsWrap.classList.add("at-start");
+    var showArrows = function () {
+      if (actsWrap.classList.contains("ready")) return;
+      setTimeout(function () { actsWrap.classList.add("ready"); }, 1300); // después de la ola
+    };
+    if ("IntersectionObserver" in window) {
+      var aio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { showArrows(); aio.disconnect(); } }, { threshold: 0.5 });
+      aio.observe(acts);
+    } else { showArrows(); }
+    var startX = acts.scrollLeft;
+    acts.addEventListener("scroll", function () {
+      actsWrap.classList.toggle("at-start", acts.scrollLeft < 8);
+      if (Math.abs(acts.scrollLeft - startX) > 24) actsWrap.classList.add("swiped");
+    }, { passive: true });
+    actsWrap.querySelectorAll("[data-acts]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = acts.querySelector(".act");
+        acts.scrollBy({ left: (+b.dataset.acts) * (card ? card.offsetWidth + 16 : 280), behavior: "smooth" });
+      });
+    });
+  }
+
   // Barra de reserva: arma el mensaje de WhatsApp
   var form = document.querySelector(".book");
   if (form) {
